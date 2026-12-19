@@ -1,1 +1,690 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book Mengenal Plagiarisme</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #101d32;
+    color: #24334a;
+    min-height: 100vh;
+}
+
+.navbar {
+    background: #0b1526;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    color: white;
+    text-align: center;
+    margin: 30px 0 20px;
+}
+
+.main-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+}
+
+.main-title p {
+    color: #aebbd0;
+    font-size: 13px;
+}
+
+.book-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+    perspective: 2000px;
+}
+
+.book {
+    position: relative;
+    width: 420px;
+    height: 590px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,.35));
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #fffdf7;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform .85s cubic-bezier(.645,.045,.355,1);
+    border-radius: 4px 12px 12px 4px;
+    overflow: hidden;
+    border: 1px solid #ded8ca;
+    backface-visibility: hidden;
+}
+
+.page.turned {
+    transform: rotateY(-180deg);
+}
+
+.page-content {
+    height: 100%;
+    padding: 45px 38px 50px;
+    overflow-y: auto;
+    position: relative;
+    background:
+      linear-gradient(to right, rgba(0,0,0,.035), transparent 12px),
+      #fffdf7;
+}
+
+.page-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: #c5b99f;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 18px;
+    right: 28px;
+    color: #9b927f;
+    font-size: 11px;
+}
+
+.page h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #17345c;
+    margin-bottom: 20px;
+}
+
+.page h3 {
+    font-size: 16px;
+    color: #b68b42;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.page p, .page li {
+    font-size: 12px;
+    line-height: 1.9;
+    text-align: justify;
+    color: #495466;
+}
+
+.page li {
+    margin-bottom: 7px;
+}
+
+.cover {
+    background: linear-gradient(145deg, #102c50, #071526);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 30px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(221,183,110,.4);
+    border-radius: 50%;
+}
+
+.cover::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(221,183,110,.3);
+    border-radius: 50%;
+}
+
+.cover-icon {
+    font-size: 75px;
+    margin-bottom: 25px;
+    z-index: 1;
+}
+
+.cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #e6c17c;
+    z-index: 1;
+}
+
+.cover h4 {
+    color: white;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 20px;
+    z-index: 1;
+}
+
+.cover-author {
+    margin-top: 65px;
+    color: #e4d0a7;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.cover small {
+    color: #b6c3d4;
+    margin-top: 15px;
+    z-index: 1;
+}
+
+.gold-line {
+    height: 3px;
+    width: 65px;
+    background: #d8b16b;
+    margin: 20px auto;
+}
+
+.quote {
+    border-left: 3px solid #c59b51;
+    padding: 12px;
+    background: #f3eddf;
+    font-size: 12px;
+    font-style: italic;
+    color: #44536a;
+    margin: 20px 0;
+}
+
+.back-cover {
+    height: 100%;
+    background: linear-gradient(145deg,#102c50,#071526);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px;
+}
+
+.back-cover h2 {
+    color: #e6c17c;
+}
+
+.back-cover p {
+    color: #e0e6ef;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.btn-gold {
+    background: #d4ae6b;
+    color: #14243a;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background: #e6c17c;
+    color: #10213b;
+}
+
+.btn-outline-light {
+    font-size: 13px;
+}
+
+.counter {
+    text-align: center;
+    color: #d8e1ef;
+    font-size: 13px;
+    padding-bottom: 25px;
+}
+
+.progress {
+    height: 5px;
+    background: #33435a;
+    max-width: 420px;
+    margin: 0 auto 20px;
+}
+
+.progress-bar {
+    background: #d4ae6b;
+}
+
+.footer {
+    text-align: center;
+    color: #91a0b7;
+    padding: 15px;
+    font-size: 11px;
+}
+
+@media(max-width: 500px) {
+    .book {
+        width: min(88vw, 380px);
+        height: 570px;
+    }
+
+    .page-content {
+        padding: 35px 25px 45px;
+    }
+
+    .page h2 {
+        font-size: 22px;
+    }
+
+    .page p, .page li {
+        font-size: 11px;
+    }
+
+    .cover h1 {
+        font-size: 32px;
+    }
+}
+
+@media(max-height: 700px) {
+    .book {
+        height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark">
+    <div class="container">
+        <span class="navbar-brand">📖 DIGITAL E-BOOK</span>
+        <span class="text-light small">Literasi Akademik</span>
+    </div>
+</nav>
+
+<!-- JUDUL -->
+<div class="main-title">
+    <h2>Mengenal Plagiarisme</h2>
+    <p>Memahami Kejujuran dan Etika dalam Karya Tulis</p>
+</div>
+
+<!-- BUKU -->
+<div class="book-area">
+<div class="book" id="book">
+
+    <!-- HALAMAN 1: SAMPUL -->
+    <div class="page" id="page0" style="z-index:6">
+        <div class="cover">
+            <div class="cover-icon">📚</div>
+            <div class="gold-line"></div>
+            <h1>MENGENAL<br>PLAGIARISME</h1>
+            <h4>MEMAHAMI KEJUJURAN DAN ETIKA<br>DALAM KARYA TULIS</h4>
+            <div class="gold-line"></div>
+            <div class="cover-author">
+                MUHAMAD DIKI ADRIAN
+            </div>
+            <small>2026</small>
+        </div>
+    </div>
+
+    <!-- HALAMAN 2: KATA PENGANTAR -->
+    <div class="page" id="page1" style="z-index:5">
+        <div class="page-content">
+            <h2>Kata Pengantar</h2>
+            <div class="gold-line" style="margin-left:0"></div>
+
+            <p>
+            Puji syukur ke hadirat Tuhan Yang Maha Esa karena atas rahmat dan karunia-Nya, e-book berjudul Mengenal Plagiarisme: Memahami Kejujuran dan Etika dalam Karya Tulis ini dapat diselesaikan.
+            </p>
+
+            <p>
+            E-book ini disusun untuk memberikan pemahaman mengenai plagiarisme yang sering terjadi dalam dunia pendidikan, khususnya dalam kegiatan penulisan karya ilmiah.
+            </p>
+
+            <p>
+            Kemajuan teknologi digital memudahkan mahasiswa memperoleh berbagai informasi dari internet. Namun, kemudahan tersebut harus disertai tanggung jawab untuk menghargai karya dan pemikiran orang lain.
+            </p>
+
+            <p>
+            Melalui e-book ini, pembaca akan mempelajari pengertian plagiarisme, jenis-jenisnya, penyebab, dampak, serta cara mencegahnya.
+            </p>
+
+            <p>
+            Penulis berharap e-book ini dapat menambah wawasan pembaca dan meningkatkan kesadaran untuk menghasilkan karya tulis yang jujur, kreatif, dan bertanggung jawab.
+            </p>
+
+            <div class="quote">
+                "Kejujuran merupakan dasar dari setiap karya yang berkualitas."
+            </div>
+
+            <p class="text-end"><b>Penulis,<br>Muhamad Diki Adrian</b></p>
+            <span class="page-number">02</span>
+        </div>
+    </div>
+
+    <!-- HALAMAN 3: BAB 1 -->
+    <div class="page" id="page2" style="z-index:4">
+        <div class="page-content">
+            <h2>BAB 1<br>Mengenal Plagiarisme</h2>
+
+            <h3>1.1 Pengertian Plagiarisme</h3>
+
+            <p>
+            Plagiarisme adalah tindakan mengambil atau menggunakan ide, gagasan, tulisan, maupun karya orang lain tanpa memberikan pengakuan atau mencantumkan sumber aslinya. Tindakan ini merupakan pelanggaran etika akademik karena seseorang mengakui hasil pemikiran orang lain seolah-olah sebagai karya sendiri.
+            </p>
+
+            <p>
+            Dalam dunia pendidikan, plagiarisme sering ditemukan dalam pembuatan makalah, laporan, artikel, jurnal ilmiah, dan tugas perkuliahan. Contohnya adalah menyalin tulisan dari internet tanpa mencantumkan sumber referensi.
+            </p>
+
+            <p>
+            Plagiarisme tidak hanya berupa penyalinan tulisan secara keseluruhan, tetapi juga dapat berupa pengambilan sebagian kalimat, gagasan, gambar, maupun hasil penelitian tanpa memberikan pengakuan kepada pemilik karya.
+            </p>
+
+            <h3>1.2 Jenis-Jenis Plagiarisme</h3>
+
+            <ol>
+                <li><b>Plagiarisme langsung:</b> Menyalin tulisan orang lain tanpa mencantumkan sumber.</li>
+                <li><b>Plagiarisme tidak langsung:</b> Mengubah beberapa kata dari tulisan orang lain tanpa memberikan sitasi.</li>
+                <li><b>Self-Plagiarism:</b> Menggunakan kembali karya sendiri tanpa pengungkapan yang sesuai.</li>
+                <li><b>Plagiarisme ide:</b> Mengambil gagasan orang lain dan mengakuinya sebagai pemikiran sendiri.</li>
+                <li><b>Plagiarisme digital:</b> Menggunakan konten internet tanpa memberikan pengakuan kepada pembuatnya.</li>
+            </ol>
+
+            <span class="page-number">03</span>
+        </div>
+    </div>
+
+    <!-- HALAMAN 4: BAB 2 -->
+    <div class="page" id="page3" style="z-index:3">
+        <div class="page-content">
+            <h2>BAB 2<br>Dampak dan Pencegahan Plagiarisme</h2>
+
+            <h3>2.1 Dampak Plagiarisme</h3>
+
+            <p>
+            Plagiarisme memberikan dampak negatif bagi penulis maupun lingkungan pendidikan. Tindakan ini dapat menurunkan kualitas karya ilmiah, merusak reputasi penulis, mengurangi kepercayaan dosen, dan menghambat perkembangan kreativitas mahasiswa.
+            </p>
+
+            <p>
+            Dalam perguruan tinggi, tindakan plagiarisme juga dapat menimbulkan konsekuensi akademik sesuai peraturan yang berlaku.
+            </p>
+
+            <h3>2.2 Cara Mencegah Plagiarisme</h3>
+
+            <ol>
+                <li>Menggunakan bahasa sendiri ketika menjelaskan suatu materi.</li>
+                <li>Mencantumkan sumber referensi yang digunakan.</li>
+                <li>Memahami teknik parafrase dengan benar.</li>
+                <li>Menggunakan tanda kutip untuk kutipan langsung.</li>
+                <li>Membuat daftar pustaka sesuai aturan penulisan.</li>
+                <li>Memeriksa kemiripan tulisan sebelum dikumpulkan.</li>
+            </ol>
+
+            <h3>2.3 Pentingnya Kejujuran Akademik</h3>
+
+            <p>
+            Kejujuran akademik merupakan sikap bertanggung jawab dalam memperoleh, mengolah, dan menyampaikan informasi. Mahasiswa harus membiasakan diri untuk menghargai karya orang lain dan tidak mengakui hasil pemikiran orang lain sebagai karya pribadi.
+            </p>
+
+            <div class="quote">
+                "Karya yang baik bukan hanya dinilai dari hasilnya, tetapi juga dari proses pembuatannya yang jujur."
+            </div>
+
+            <span class="page-number">04</span>
+        </div>
+    </div>
+
+    <!-- HALAMAN 5: BAB 3 -->
+    <div class="page" id="page4" style="z-index:2">
+        <div class="page-content">
+            <h2>BAB 3<br>Sitasi dan Teknologi Anti-Plagiarisme</h2>
+
+            <h3>3.1 Pengertian Sitasi</h3>
+
+            <p>
+            Sitasi adalah cara memberikan pengakuan terhadap sumber informasi, pendapat, atau gagasan yang digunakan dalam sebuah karya tulis. Sitasi membantu pembaca mengetahui asal informasi dan menemukan referensi yang digunakan penulis.
+            </p>
+
+            <p>
+            Salah satu gaya penulisan sitasi yang sering digunakan adalah APA Style. Contoh sitasi dalam teks adalah (Sugiyono, 2022). Penulis juga perlu mencantumkan sumber lengkap dalam daftar pustaka.
+            </p>
+
+            <h3>3.2 Teknologi Pendeteksi Plagiarisme</h3>
+
+            <p>
+            Perkembangan teknologi memberikan kemudahan dalam memeriksa kemiripan tulisan. Salah satu aplikasi yang dikenal adalah Turnitin. Selain itu, tersedia berbagai layanan pemeriksa kemiripan tulisan lainnya.
+            </p>
+
+            <p>
+            Namun, persentase kemiripan tidak secara otomatis membuktikan adanya plagiarisme. Hasil pemeriksaan tetap perlu dianalisis berdasarkan konteks, kutipan, dan sumber yang digunakan.
+            </p>
+
+            <h3>3.3 Plagiarisme di Era AI</h3>
+
+            <p>
+            Kecerdasan buatan atau Artificial Intelligence (AI) dapat membantu mahasiswa mencari ide, memahami materi, dan mengembangkan tulisan. Namun, penggunaan AI harus dilakukan secara bertanggung jawab.
+            </p>
+
+            <p>
+            Mahasiswa tetap perlu memeriksa kebenaran informasi, memastikan referensi benar-benar tersedia, dan mengikuti aturan akademik yang berlaku. AI sebaiknya digunakan sebagai alat bantu belajar, bukan untuk menggantikan kejujuran dan kemampuan berpikir sendiri.
+            </p>
+
+            <span class="page-number">05</span>
+        </div>
+    </div>
+
+    <!-- HALAMAN 6: PENUTUP -->
+    <div class="page" id="page5" style="z-index:1">
+        <div class="page-content">
+            <h2>Penutup</h2>
+
+            <p>
+            Plagiarisme merupakan tindakan yang harus dihindari karena bertentangan dengan nilai kejujuran dan tanggung jawab akademik. Setiap mahasiswa perlu memahami pentingnya menghargai karya orang lain melalui penggunaan sitasi dan referensi yang benar.
+            </p>
+
+            <p>
+            Membangun budaya anti-plagiarisme bukan hanya bertujuan menghindari pelanggaran, tetapi juga membentuk karakter yang jujur, kreatif, mandiri, dan bertanggung jawab dalam menghasilkan karya ilmiah.
+            </p>
+
+            <h3>Daftar Pustaka</h3>
+
+            <p>
+            American Psychological Association. (2020). <i>Publication Manual of the American Psychological Association</i> (7th ed.). American Psychological Association.
+            </p>
+
+            <p>
+            Kementerian Pendidikan Nasional. (2010). <i>Peraturan Menteri Pendidikan Nasional Republik Indonesia Nomor 17 Tahun 2010 tentang Pencegahan dan Penanggulangan Plagiat di Perguruan Tinggi.</i>
+            </p>
+
+            <p>
+            Roig, M. (2015). <i>Avoiding plagiarism, self-plagiarism, and other questionable writing practices: A guide to ethical writing.</i> Office of Research Integrity.
+            </p>
+
+            <hr>
+
+            <h3>Profil Penulis</h3>
+
+            <p>
+            Muhamad Diki Adrian merupakan penulis yang tertarik mempelajari literasi digital, teknologi informasi, dan dunia pendidikan. E-book ini disusun sebagai media pembelajaran untuk meningkatkan pemahaman mengenai plagiarisme serta pentingnya kejujuran dalam penulisan karya ilmiah.
+            </p>
+
+            <span class="page-number">06</span>
+        </div>
+    </div>
+
+    <!-- SAMPUL BELAKANG -->
+    <div class="page" id="page6" style="z-index:0">
+        <div class="back-cover">
+            <div style="font-size:65px">📖</div>
+            <div class="gold-line"></div>
+            <h2>MENGENAL PLAGIARISME</h2>
+            <p>
+            "Jadilah penulis yang menghargai ilmu, menghormati karya orang lain, dan berani menghasilkan pemikiran sendiri."
+            </p>
+            <div class="gold-line"></div>
+            <h5>MUHAMAD DIKI ADRIAN</h5>
+            <small>2026</small>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="controls">
+    <button class="btn btn-outline-light" onclick="prevPage()">
+        ← Sebelumnya
+    </button>
+
+    <button class="btn btn-gold px-4" onclick="nextPage()">
+        Berikutnya →
+    </button>
+</div>
+
+<div class="counter">
+    Halaman <span id="current">1</span> dari 7
+</div>
+
+<div class="progress">
+    <div class="progress-bar" id="progress" style="width:14.28%"></div>
+</div>
+
+<!-- TOMBOL TAMBAHAN -->
+<div class="controls">
+    <button class="btn btn-outline-light btn-sm" onclick="firstPage()">
+        ⏮ Sampul
+    </button>
+
+    <button class="btn btn-outline-light btn-sm" onclick="lastPage()">
+        Sampul Belakang ⏭
+    </button>
+
+    <button class="btn btn-outline-light btn-sm" onclick="window.print()">
+        🖨 Cetak
+    </button>
+
+    <button class="btn btn-outline-light btn-sm" onclick="toggleFullscreen()">
+        ⛶ Layar Penuh
+    </button>
+</div>
+
+<div class="footer">
+    E-BOOK DIGITAL | MUHAMAD DIKI ADRIAN | 2026
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const total = pages.length;
+let currentPage = 0;
+
+function updateBook() {
+    pages.forEach((page, index) => {
+        if (index < currentPage) {
+            page.classList.add("turned");
+        } else {
+            page.classList.remove("turned");
+        }
+
+        page.style.zIndex = index < currentPage
+            ? index + 1
+            : total - index;
+    });
+
+    document.getElementById("current").textContent =
+        currentPage + 1;
+
+    document.getElementById("progress").style.width =
+        ((currentPage + 1) / total * 100) + "%";
+}
+
+function nextPage() {
+    if (currentPage < total - 1) {
+        currentPage++;
+        updateBook();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        updateBook();
+    }
+}
+
+function firstPage() {
+    currentPage = 0;
+    updateBook();
+}
+
+function lastPage() {
+    currentPage = total - 1;
+    updateBook();
+}
+
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+// Navigasi keyboard
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight") nextPage();
+    if (event.key === "ArrowLeft") prevPage();
+});
+
+// Navigasi sentuhan sederhana
+let touchStartX = 0;
+
+document.getElementById("book").addEventListener("touchstart", function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+}, {passive:true});
+
+document.getElementById("book").addEventListener("touchend", function(e) {
+    let touchEndX = e.changedTouches[0].screenX;
+    let difference = touchEndX - touchStartX;
+
+    if (difference < -50) nextPage();
+    if (difference > 50) prevPage();
+}, {passive:true});
+
+updateBook();
+</script>
+
+</body>
+</html>
+
